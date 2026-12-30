@@ -1,0 +1,44 @@
+# ==============================================================================
+# .gitignore — Never commit proprietary SCL PDKs or generated binary outputs!
+# ==============================================================================
+
+# User-dropped proprietary SCL PDK archives (keep only pdks/README.md)
+pdks/*
+!pdks/README.md
+
+# Generated design/simulation/signoff outputs inside workspace
+workspace/**/build/
+workspace/**/runs/
+workspace/**/out/
+workspace/**/pex_*/
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.gds
+*.gds.gz
+*.oas
+*.cdl
+*.cir
+*.lvsdb
+*.lyrdb
+*.def
+*.odb
+*.lef
+*.lib
+*.spef
+*.sdf
+*.ext
+*.sim
+*.nodes
+*.al
+*.vvp
+*.vcd
+*.fst
+*.log
+*.raw
+*.md5
+*.tmp
+.DS_Store
+__pycache__/
+*.pyc

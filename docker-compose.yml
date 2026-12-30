@@ -1,0 +1,33 @@
+services:
+  scl-eda:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        JOBS: ${BUILD_JOBS:-4}
+    image: ${SCL_EDA_IMAGE:-scl-open-eda:latest}
+    container_name: scl-open-eda
+    platform: linux/amd64
+    stdin_open: true
+    tty: true
+    environment:
+      # Default active node: "cp8d" (0.8 um) or "c1d" (1.2 um)
+      - SCL_NODE=${SCL_NODE:-cp8d}
+      # Set GUI=1 to launch browser-accessible desktop on http://localhost:6080/vnc.html
+      - GUI=${GUI:-1}
+      - VNC_RESOLUTION=${VNC_RESOLUTION:-1600x960}
+      - DISPLAY=${DISPLAY:-:1}
+      # Set FORCE_PDK_SETUP=1 to force re-extraction of PDK zips in ./pdks
+      - FORCE_PDK_SETUP=${FORCE_PDK_SETUP:-0}
+    ports:
+      - "${NOVNC_PORT:-6080}:6080"
+    volumes:
+      # Drop your downloaded SCL PDK zip files into ./pdks/ (mounted read-only!)
+      - ${PDKS_DIR:-./pdks}:/pdks_zip:ro
+      # Persist extracted & configured PDKs across container restarts
+      - scl-pdk-data:/opt/scl_pdks
+      # Your designs, RTL, schematics, and examples live in ./workspace/
+      - ${WORKSPACE_DIR:-./workspace}:/workspace
+
+volumes:
+  scl-pdk-data:

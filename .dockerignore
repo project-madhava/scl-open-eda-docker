@@ -1,0 +1,34 @@
+# ==============================================================================
+# .dockerignore — Hard NDA safety boundary for `docker build`
+# ==============================================================================
+# Guarantees proprietary SCL PDK zip files, user designs, and generated silicon
+# artifacts are NEVER sent to the Docker build daemon or baked into any image.
+# ==============================================================================
+.git
+.github
+pdks/
+workspace/
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.gds
+*.gds.gz
+*.oas
+*.cdl
+*.cir
+*.sp
+*.spice
+*.lef
+*.lib
+*.def
+*.odb
+*.spef
+*.sdf
+*.lvsdb
+*.lyrdb
+*.vcd
+*.vvp
+*.log
+.DS_Store
+__pycache__/
