@@ -1,20 +1,24 @@
-# Workspace Directory
+# Your Design Workspace (`workspace/` ↔ `/workspace`)
 
-Everything inside this folder is mounted into the container at `/workspace`. Put your own Verilog RTL, Xschem schematics, testbenches, and design folders here.
+This folder on your laptop is **live-shared** with `/workspace` inside the Docker container:
 
-## Included Starter Examples
+- Any Verilog file, schematic, or testbench you put in this `workspace` folder on Windows/macOS/Linux immediately shows up inside `/workspace` in the container.
+- Any layout (`.gds`), waveform (`.vcd`), or report you save inside `/workspace` in KLayout, Xschem, or the container terminal immediately appears right here in your normal File Explorer / Finder.
+- **Your files here are permanent** — closing or restarting Docker will **never** delete anything inside `workspace/`.
 
-Run these **inside the container** (e.g., after `make shell` or `make gui`) once you have dropped at least one SCL PDK zip archive into `./pdks/`:
+> **Important Tip:** Always save your work inside `/workspace` (not `/root` or `/tmp` inside the container), because files saved outside `/workspace` are wiped when the container exits.
 
-1. **`examples/digital_counter/`** — Minimal 4-bit synchronous counter (`cnt4.v`) with Icarus Verilog RTL simulation, Yosys synthesis to SCL `CP8D` (0.8 µm) or `C1D` (1.2 µm), and waveform dump.
+## Included Starter Examples (Run Inside the Container)
+
+1. **`examples/digital_counter/`** — Minimal 4-bit counter (`cnt4.v`): RTL simulation, Yosys synthesis to SCL standard cells, and post-synthesis gate-level simulation.
    ```bash
    cd /workspace/examples/digital_counter
-   make sim              # Pure open-source RTL sim (works even without PDKs!)
-   make synth NODE=cp8d  # Synthesize to SCL 0.8 um (or NODE=c1d for 1.2 um)
+   make sim                  # Pure RTL sim (works even before adding PDKs!)
+   make all NODE=cp8d        # Full RTL -> Yosys -> Gate-Level Sim on 0.8 um (or NODE=c1d)
    ```
 
-2. **`examples/analog_inverter/`** — Minimal 5 V CMOS inverter transient & DC sweep template running on **Ngspice 45.2** with the user-mounted SCL BSIM3v3.2 (Level 49) models.
+2. **`examples/analog_inverter/`** — Minimal 5 V CMOS inverter transient simulation on Ngspice 45.2 using your mounted SCL BSIM3v3.2 models.
    ```bash
    cd /workspace/examples/analog_inverter
-   make sim NODE=cp8d    # Run transient + DC transfer curve on 0.8 um (or NODE=c1d)
+   make sim NODE=cp8d        # 0.8 um CP8D (or NODE=c1d for 1.2 um C1D)
    ```
